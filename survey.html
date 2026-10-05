@@ -8,6 +8,8 @@
 .flickr {color:magenta;}
 .px500 {color:orange;}
 .reddit {color:cyan;}
+.telegram { color:blue;}
+.tumblr { color:purple;}
 </style>
 <script src=".code.js""></script>
 <script>
@@ -49,8 +51,15 @@ function toNode(E) {
 		var proba = parseFloat(E.proba);
 		if(Math.random() >= proba) return null;
 		}
-	if("telegram" in E && E.telegram) {
+	if("telegram" in E && E.telegram==true) {
+		if(is_galaxy) return null;
 		if(!isURL(url)) url = "https://t.me/s/"+s;
+		css="telegram";
+		}
+	else if("tumblr" in E && E.tumblr==true) {
+		if(is_galaxy) return null;
+		if(!isURL(url)) url = "https://www.tumblr.com/"+s;
+		css="tumblr";
 		}
 	else if("flickr" in E && E.flickr) {
 		if(is_galaxy) return null;
@@ -141,7 +150,7 @@ var urls= [
 {url:"anarotili_","archetype":"https://www.instagram.com/p/CtcGTYrLzTB/"},
 {url:"anlou_pro"},
 {url:"annahill_author",proba:0.1},
-{url:"ann~aleah~ea"},
+{url:"ann~aleah~ea",private:true},
 {url:"an~na.mu~ze"},
 {url:"anne_aus_der_goldstadt_"},
 {url:"an~nesophie.t~rebel"},
@@ -150,25 +159,22 @@ var urls= [
 {url:"ariadibari"},
 {url:"art~ofintimates_ma"},
 {url:"asimira_iliac"},
-{url:"a~syl~ie_"},
 {url:"b_a~n~d_b_j~ar~r~ete~l~les"},
 {url:"bel.im.bild",private:true},
 {url:"bluede_model2",private:true},
 {url:"bluejay"},
-{url:"bunnbree"},
 {url:"cameraviews"},
 {url:"cantevendrivestraight","private":true},
 {url:"carlyadastra","tagged":true},
 {url:"carolyn_white_photographer"},
-{url:"cassandreka","tagged":true},
+{url:"cassandreka","tagged":true,"private":true},
 {url:"ce~~dri~c_ar~en~ds"},
 {url:"celine.homme"},
 {url:"fotografiene"},
 {url:"jo.schwab.berlin"},
 {url:"maudarte"},
 {url:"cham~breclos~e","private":true},
-{url:"chaperchee_"},
-{url:"char~lottec~du",private:false,"archetype":"https://www.instagram.com/p/Cb0iRE_AkiK/"},
+{url:"char~lottec~du",private:true,"archetype":"https://www.instagram.com/p/Cb0iRE_AkiK/"},
 {url:"cha~t_hibet~te"},
 {url:"chlo.dupuis"},
 {url:"chloe_lin~dauer",private:true},
@@ -183,11 +189,8 @@ var urls= [
 {url:"dovileparis"},
 {url:"dukephoto.co",private:false,"archetype":"https://www.instagram.com/p/Czr6gkgs7OZ/"},
 {url:"emilie_pom"},
-{url:"emily.marie.anderson"},
 {url:"eva_cela"},
 {url:"ev~a_lun~ia"},
-{url:"everitzing"},
-{url:"evgenialichtner"},
 {url:"evie_say_yes"},
 {url:"ex~~aphotographie"},
 {url:"explore/locations/181840082474866/la-monda~ine/","text":"lamondaine"},
@@ -203,7 +206,7 @@ var urls= [
 {url:"figureofmarley",private:true},
 {url:"flor~a_e~is"},
 {url:"flu~u~kk",flickr:true,proba:0.1},
-{url:"f.r.e.d.x.o.c"},
+{url:"f.r.e.d.x.o.c",private:true},
 {url:"freyskeyd",proba:0.1},
 {url:"g~ar~terbl~og"},
 {url:"gava_ar~chive",private:true},
@@ -211,7 +214,7 @@ var urls= [
 {url:"heat~herm~oni"},
 {url:"heikole42",flickr:true,"pages":81},
 {url:"he~yitsgraceg~ray"},
-{url:"holl~ydolly~burl~esque"},
+{url:"holl~ydoll~yburlesque_presents"},
 {url:"https://500px.com/p/lord_si~nclair?view=photos","500px":true,text:"lord_~si~nclair"},
 {url:"https://chillphotographie.com/wall.html",text:"sup~erchi~ll"},
 {url:"https://flickr.com/groups/classicartnudes/pool/",flickr:true,text:"Classic",pages:11},
@@ -227,7 +230,6 @@ var urls= [
 {url:"https://www.flickr.com/groups/ladieslegslingerie/pool/",text:"ladylegs",flickr:true,pages:99},
 {url:"https://www.flickr.com/photos/33136120@N05",flickr:true,text:"Germa~nS~C",pages:23},
 {url:"https://www.flickr.com/photos/c0gnate/",flickr:true,text:"c0gnate",pages:31},
-{url:"https://www.flickr.com/photos/nodb/",flickr:true,text:"nodb",pages:31},
 {url:"https://www.picuki.com/profile/tinaz~a~unders",text:"TinaZ~au~nders"},
 {url:"iam~batm~an~da","private":true},
 {url:"i_n_e_s_._"},
@@ -242,7 +244,6 @@ var urls= [
 {url:"jul~~ien.o2",proba:0.1},
 {url:"carly.lundy"},
 {url:"jumparou~ndjon",da:true},
-{url:"kai~ser.st~u~di~os"},
 {url:"mkshooting77"},
 {url:"klagallagher"},
 {url:"laceandhaze_2"},
@@ -283,7 +284,7 @@ var urls= [
 {url:"ol~iv~ier_etie~nne_"},
 {url:"osphilia",flickr:true,proba:0.1},
 {url:"pal~een~glishr~ose"},
-{url:"palo~ma.set~aro"},
+{url:"palo~ma.set~aro","private":true},
 {url:"pan.yr~esucito"},
 {url:"phil~ien_verhofs~tadt"},
 {url:"photographe_paris_boudoir_bis"},
@@ -300,7 +301,7 @@ var urls= [
 {url:"sarap~inna.vin"},
 {url:"sarasc~arletmode~l",private:true},
 {url:"sauva~ge_carlo~tta",private:false,"archetype":"https://www.instagram.com/p/Cm8tnOqrnHd"},
-{url:"s~ca~nar~t",proba:0.1},
+{url:"scanart",proba:0.1},
 {url:"se~cre~ts~inlace","tagged":true},
 {url:"sorserez","private":true},
 {url:"diana_jean_o"},
@@ -313,7 +314,6 @@ var urls= [
 {url:"/user/toadl~ipz85",reddit:true},
 {url:"todephotography",flickr:true},
 {url:"alexdportraits",flickr:true},
-{url:"tododiajosi",private:false,"archetype":"https://www.instagram.com/p/CxktvWGOBQV/"},
 {url:"trix~ie_lh~omme"},
 {url:"vanescens"},
 {url:"vauntastic"},
@@ -359,12 +359,10 @@ var urls= [
 {url:"gavrilovsergphoto"},
 {url:"serge_gavrilov",flickr:true,pages:58},
 {url:"secretsinlace","tagget":true},
-{url:"geminiphotoboudoir"},
 {url:"fany.coencas"},
 {url:"vincent.leonard.photography"},
 {url:"elcansky"},
 {url:"amandafiore"},
-{url:"clothilde~emrc"},
 {url:"goldandgreen"},
 {url:"ell~e.and.ar~ts"},
 {url:"rac~helfr~ances~x"},
@@ -374,10 +372,8 @@ var urls= [
 {url:"celinerussophotography"},
 {url:"allshiva"},
 {url:"annina_pittureri"},
-{url:"sachakimmes"},
 {url:"cameronmstewart"},
 {url:"juliamugnier"},
-{url:"kaya_noid"},
 {url:"irynaberdnyk"},
 {url:"llt.red"},
 {url:"sab_lpt"},
@@ -389,13 +385,10 @@ var urls= [
 {url:"myschaoreo"},
 {url:"ge100"},
 {url:"jasmintalisa"},
-{url:"eroticsallyfranklin"},
 {url:"ltba_bnw"},
-{url:"imrachelbradley"},
 {url:"anton_d_rea_ph"},
 {url:"kalopsiahhh"},
 {url:"sandrine_100dreams"},
-{url:"rachelposeref"},
 {url:"andrea.photographies"},
 {url:"madamechicon"},
 {url:"ohmydearolga"},
@@ -408,7 +401,6 @@ var urls= [
 {url:"camillethedevillll",archetype:"https://www.instagram.com/p/CYAKcWKM4Xk/"},
 {url:"darling_onzola",archetype:"https://www.instagram.com/p/CzeiemAo8wT/"},
 {url:"dame_t_",archetype: "https://www.instagram.com/p/C0mX-HkM5CS/"},
-{url:"stephane_vasco.models","css":"accept"},
 {url:"figuranyc",text:"figuranyc",flickr:true,pages:4},
 {url:"acristinziano",text:"acristinziano",flickr:true,pages:20},
 {url:"fleni",text:"fleni",flickr:true,pages:12},
@@ -418,7 +410,6 @@ var urls= [
 {url:"macstenz","text":"macstenz","flickr":true,"pages":350},
 {url:"54847498@N04","text":"sergiod","flickr":true},
 {url:"rcosta","text":"rcosta","flickr":true},
-{url:"94945617@N03","text":"Jon καλό φως","flickr":true},
 {url:"198389279@N02","text":"Magain","flickr":true},
 {url:"jevgenijbalezin",text:"jevgenijbalezin",flickr:true},
 {url:"188194782@N07",text:"lakesize",flickr:true,pages:95},
@@ -429,7 +420,7 @@ var urls= [
 {url:"di_mintt"},
 {url:"artdecomodel"},
 {url:"vincent_v_boudoir2"},
-{url:"legraindezoe",archetype:"https://www.instagram.com/p/C3IgyMICV9Y/"},
+{url:"legraindezoe",archetype:"https://www.instagram.com/p/C3IgyMICV9Y/",private:true},
 {url:"william__dbc",archetype:"https://www.instagram.com/p/C58v5WpCHXd/"},
 {url:"msnikitin",flickr:true},
 {url:"19229378@N08",flickr:true},
@@ -450,7 +441,6 @@ var urls= [
 {url:"celine.in.frame"},
 {url:"c.selfportraits"},
 {url:"isabelle_sweetginger"},
-{url:"gingerdaydreams"},
 {url:"automne_secret",archetype:"https://www.instagram.com/automne_secret/p/DCnu2fsiU22/?hl=frl"},
 {url:"_nevousdeplaise.2_","archetype":"https://www.instagram.com/p/DA5jajkCkpn/?img_index=1"},
 {url:"nelimea_"},
@@ -467,7 +457,6 @@ var urls= [
 {url:"salvo-cici",flickr:true},
 {url:"yourphotonude","500px":true},
 {url:"eugene.reno",archetype:"https://www.instagram.com/p/B961p4OJymE/"},
-{url:"alina__shelk",archetype:"https://www.instagram.com/alina__shelk/p/C4V--4Qr42U/"},
 {url:"sulis_silks"},
 {url:"femininity.personified"},
 {url:"elisematron"},
@@ -498,7 +487,6 @@ var urls= [
 {url:"abpixxes",flickr:true},
 {url:"lea_crbx"},
 {url:"ele.ag"},
-{url:"rosa__asor"},
 {url:"noirboudior"},
 {url:"48191619@N08",flickr:true},
 {url:"PeterSlagmolen","500px":true},
@@ -509,7 +497,6 @@ var urls= [
 {url:"amberrosemcconnellbu"},
 {url:"christopherwarrick",flickr:true},
 {url:"magistus",flickr:true},
-{url:"coreadore",flickr:true},
 {url:"artmodelbrookelynne"},
 {url:"laviewithbee"},
 {url:"olivia_linz_"},
@@ -528,6 +515,7 @@ var urls= [
 {url:"138987087@N06",flickr:true},
 {url:"alexandermagedler",flickr:true},
 {url:"min_dundi",flickr:true},
+{url:"stephanevascophotographie",flickr:true},
 {url:"kaybellekay"},
 {url:"oliviarty"},
 {url:"miamia.16"},
@@ -541,7 +529,21 @@ var urls= [
 {url:"gudrunmarani"},
 {url:"monsieurstefan"},
 {url:"mshelenadawson"},
-{url:"/user/being-toward-trash",reddit:true}
+{url:"/user/being-toward-trash",reddit:true},
+{url:"anopulen~tdoll"},
+{url:"thereal.miss~bettylove"},
+{url:"justinet~hibaut62"},
+{url:"angelic~aelli"},
+{url:"annahah~olkina"},
+{url:"arhol~mesphoto"},
+{url:"arw~photo"},
+{url:"thierrybeez.backup"},
+{url:"thierrybeez.again"},
+{url:"jetex_photo"},
+{url:"callmeple~asegirl", "telegram":true},
+{url:"thosenude","tumblr":true},
+{url:"toutdroitaller","tumblr":true},
+{url:"user/MarianaErato","reddit":true}
 ];
 
 </script>
